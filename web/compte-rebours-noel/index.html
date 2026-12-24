@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12372a">
+  <title>Compte à rebours de Noël</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #12372a;
+      color: #fff8e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at top, rgba(49, 112, 73, 0.75), transparent 55%),
+        #12372a;
+    }
+    main {
+      width: min(620px, 100%);
+      padding: clamp(28px, 7vw, 56px);
+      border: 1px solid rgba(255, 248, 231, 0.22);
+      border-radius: 24px;
+      background: rgba(10, 37, 28, 0.76);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    .emoji { margin: 0 0 12px; font-size: 3rem; }
+    h1 { margin: 0; font-size: clamp(2rem, 8vw, 3.5rem); }
+    #message { margin: 16px 0 0; color: #f4d58d; font-size: 1.15rem; }
+    #compte-a-rebours {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .unite {
+      padding: 16px 8px;
+      border: 1px solid rgba(255, 248, 231, 0.16);
+      border-radius: 14px;
+      background: rgba(255, 248, 231, 0.07);
+    }
+    .valeur { display: block; font-size: clamp(1.5rem, 6vw, 2rem); font-weight: 700; }
+    .libelle { color: #d4ddce; font-size: 0.85rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 420px) {
+      #compte-a-rebours { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="emoji" aria-hidden="true">🎄</p>
+    <h1 id="titre">Noël approche !</h1>
+    <p id="message" aria-live="polite">Le compte à rebours est lancé…</p>
+    <div id="compte-a-rebours" aria-label="Temps restant avant Noël">
+      <div class="unite"><span class="valeur" id="jours">0</span><span class="libelle">jours</span></div>
+      <div class="unite"><span class="valeur" id="heures">0</span><span class="libelle">heures</span></div>
+      <div class="unite"><span class="valeur" id="minutes">0</span><span class="libelle">minutes</span></div>
+      <div class="unite"><span class="valeur" id="secondes">0</span><span class="libelle">secondes</span></div>
+    </div>
+  </main>
+
+  <script>
+    const dateDeNoel = new Date(2026, 11, 25);
+    const titre = document.querySelector("#titre");
+    const message = document.querySelector("#message");
+    const compteARebours = document.querySelector("#compte-a-rebours");
+
+    function actualiserCompteARebours() {
+      const tempsRestant = dateDeNoel.getTime() - Date.now();
+
+      if (tempsRestant <= 0) {
+        titre.textContent = "Joyeux Noël !";
+        message.textContent = "Que cette journée soit remplie de joie et de magie ✨";
+        compteARebours.hidden = true;
+        return;
+      }
+
+      const secondesTotales = Math.floor(tempsRestant / 1000);
+      document.querySelector("#jours").textContent = Math.floor(secondesTotales / 86400);
+      document.querySelector("#heures").textContent = Math.floor((secondesTotales % 86400) / 3600);
+      document.querySelector("#minutes").textContent = Math.floor((secondesTotales % 3600) / 60);
+      document.querySelector("#secondes").textContent = secondesTotales % 60;
+    }
+
+    actualiserCompteARebours();
+    window.setInterval(actualiserCompteARebours, 1000);
+  </script>
+</body>
+</html>
+

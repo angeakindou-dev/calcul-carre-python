@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calcul du carre</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #101827;
+      color: #f8fafc;
+    }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+    }
+    main {
+      width: min(520px, calc(100% - 32px));
+      padding: 28px;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      background: #1e293b;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    h1 { margin-top: 0; font-size: 1.6rem; }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 6px; }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #64748b;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 4px;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #082f49;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #7dd3fc; }
+    #resultat {
+      min-height: 24px;
+      margin: 18px 0 0;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Calculer le carre de quatre nombres</h1>
+    <form id="calcul">
+      <label>Nombre 1 <input type="number" step="any" required value="4"></label>
+      <label>Nombre 2 <input type="number" step="any" required value="5"></label>
+      <label>Nombre 3 <input type="number" step="any" required value="6"></label>
+      <label>Nombre 4 <input type="number" step="any" required value="4"></label>
+      <button type="submit">Calculer</button>
+    </form>
+    <p id="resultat"></p>
+  </main>
+
+  <script>
+    document.querySelector("#calcul").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nombres = [...event.currentTarget.querySelectorAll("input")]
+        .map((champ) => Number(champ.value));
+
+      const resultat = nombres.map((nombre) => {
+        const carre = nombre * nombre;
+        return `Le carre de ${nombre} est : ${carre}`;
+      });
+
+      document.querySelector("#resultat").textContent = resultat.join("\n");
+    });
+  </script>
+</body>
+</html>
