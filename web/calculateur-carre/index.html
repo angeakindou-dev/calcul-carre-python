@@ -2,8 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Calcul du carre</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Calcule facilement le carré de quatre nombres.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>Calculateur de carrés</title>
   <style>
     :root {
       color-scheme: dark;
@@ -12,14 +17,18 @@
       color: #f8fafc;
     }
     body {
+      box-sizing: border-box;
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
+      padding: 16px;
       display: grid;
       place-items: center;
     }
     main {
-      width: min(520px, calc(100% - 32px));
-      padding: 28px;
+      box-sizing: border-box;
+      width: min(520px, 100%);
+      padding: clamp(20px, 6vw, 32px);
       border: 1px solid #334155;
       border-radius: 16px;
       background: #1e293b;
@@ -27,7 +36,7 @@
     }
     h1 { margin-top: 0; font-size: 1.6rem; }
     form { display: grid; gap: 12px; }
-    label { display: grid; gap: 6px; }
+    .champ { display: grid; gap: 6px; }
     input {
       box-sizing: border-box;
       width: 100%;
@@ -49,24 +58,48 @@
       cursor: pointer;
     }
     button:hover { background: #7dd3fc; }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #f8fafc;
+      outline-offset: 2px;
+    }
     #resultat {
       min-height: 24px;
       margin: 18px 0 0;
       white-space: pre-line;
     }
+    #installation { display: none; }
+    .aide-installation {
+      margin: 16px 0 0;
+      color: #cbd5e1;
+      font-size: 0.875rem;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>Calculer le carre de quatre nombres</h1>
+    <h1>Calculer le carré de quatre nombres</h1>
     <form id="calcul">
-      <label>Nombre 1 <input type="number" step="any" required value="4"></label>
-      <label>Nombre 2 <input type="number" step="any" required value="5"></label>
-      <label>Nombre 3 <input type="number" step="any" required value="6"></label>
-      <label>Nombre 4 <input type="number" step="any" required value="4"></label>
+      <div class="champ">
+        <label for="nombre-1">Nombre 1</label>
+        <input id="nombre-1" type="number" inputmode="decimal" step="any" required value="4">
+      </div>
+      <div class="champ">
+        <label for="nombre-2">Nombre 2</label>
+        <input id="nombre-2" type="number" inputmode="decimal" step="any" required value="5">
+      </div>
+      <div class="champ">
+        <label for="nombre-3">Nombre 3</label>
+        <input id="nombre-3" type="number" inputmode="decimal" step="any" required value="6">
+      </div>
+      <div class="champ">
+        <label for="nombre-4">Nombre 4</label>
+        <input id="nombre-4" type="number" inputmode="decimal" step="any" required value="4">
+      </div>
       <button type="submit">Calculer</button>
     </form>
-    <p id="resultat"></p>
+    <button id="installation" type="button">Installer l’application</button>
+    <p class="aide-installation">Sur iPhone : Partager → Sur l’écran d’accueil. Sur Android : menu ⋮ → Installer l’application.</p>
+    <p id="resultat" role="status" aria-live="polite"></p>
   </main>
 
   <script>
@@ -77,11 +110,33 @@
 
       const resultat = nombres.map((nombre) => {
         const carre = nombre * nombre;
-        return `Le carre de ${nombre} est : ${carre}`;
+        return `Le carré de ${nombre} est : ${carre}`;
       });
 
       document.querySelector("#resultat").textContent = resultat.join("\n");
     });
+
+    let installationDifferee;
+    const boutonInstallation = document.querySelector("#installation");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installationDifferee = event;
+      boutonInstallation.style.display = "block";
+    });
+
+    boutonInstallation.addEventListener("click", async () => {
+      if (!installationDifferee) return;
+      await installationDifferee.prompt();
+      installationDifferee = null;
+      boutonInstallation.style.display = "none";
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
   </script>
 </body>
 </html>
